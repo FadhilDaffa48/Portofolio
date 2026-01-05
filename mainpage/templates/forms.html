@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="min-h-screen grid place-items-center bg-[url('/static/img/bg.png')] bg-cover bg-center bg-no-repeat">
+        <div class="max-w-md w-full outline outline-4 outline-purple-800/75 bg-gray-800/50 rounded p-6 grid place-items-center">
+            <form method="post">
+                <table class="mx-auto mt-10 mb-10">
+                    <th>
+                        <h1 class="text-white text-25 font-bold mb-6 text-center">Add Achievement</h1>
+                    </th>
+                    {% csrf_token %}
+                    <tbody>
+                        {{ form.as_table }}
+                        <tr>
+                            <td colspan="2" class="pt-6">
+                                <div class="flex justify-center gap-4">
+                                    <button type="submit" class="outline outline-2 outline-purple-700 bg-purple-800/60 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded">
+                                        Submit
+                                    </button>
+
+                                    <a href="{% url 'mainpage:main' %}"
+                                    class="hover:text-gray-300 text-white font-bold py-2 px-4 rounded">
+                                        Go back
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </form>
+        </div>
+    </body>
+</html>
